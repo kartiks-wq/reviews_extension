@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rankyfy – Google Reviews Collector</title>
+  <link rel="stylesheet" href="popup.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- ===================== HEADER ===================== -->
+  <header>
+    <div class="logo">
+      <img src="assets/rankyfy48.png" alt="Rankyfy" class="logo-icon">
+      <span class="logo-text">Rankyfy <span class="logo-sub">- Google Reviews Collector</span></span>
+      <span class="version">v2.5</span>
+    </div>
+    <div class="header-right">
+      <span class="status-pill status-ready">Online</span>
+      <a id="dashboard-link-btn" href="#" class="btn-locate-maps" target="_blank" title="Open Rankyfy Dashboard">
+        <span>Dashboard ↗</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- ===================== SEARCH & AUTO-DETECT STRIP ===================== -->
+  <div class="search-action-strip">
+    <div class="search-box-unified">
+      <svg class="search-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="11" cy="11" r="8"></circle>
+        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+      </svg>
+      <input type="text" id="manual-input-field" class="search-box-input" placeholder="Detecting business from Google Maps tab...">
+    </div>
+    <button id="btn-analyze" class="btn-autodetect-tab" title="Scan & detect listing from active tab">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+        <polyline points="23 4 23 10 17 10"></polyline>
+        <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+      </svg>
+      <span>Auto Detect</span>
+    </button>
+  </div>
+
+  <!-- ===================== BUSINESS HERO & BANNER ===================== -->
+  <div class="business-hero">
+    <div class="business-hero-main">
+      <div class="business-title-row">
+        <h1 id="biz-name" class="business-name">Detecting Business Listing...</h1>
+        <span id="biz-status-badge" class="status-pill status-scanning">Google Maps Active</span>
+      </div>
+
+      <div class="hero-category-strip">
+        <span class="hero-cat-label">Rating:</span>
+        <span id="hero-rating" class="hero-cat-value">★ 4.8</span>
+        <span id="hero-total-reviews" class="code-chip">300+ Total Reviews</span>
+        <span class="source-chip source-official">Free Live Scraper</span>
+      </div>
+
+      <div class="business-metadata">
+        <span id="biz-location" class="meta-item">
+          <svg class="meta-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+          <span id="biz-address-text">Address</span>
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== METRIC SUMMARY CARDS ===================== -->
+  <div class="summary-cards-container">
+    <div class="stat-card stat-primary">
+      <div class="stat-card-label">Reviews Scraped</div>
+      <div id="sum-collected-val" class="stat-card-value primary-glow">0</div>
+      <div class="stat-card-meta">Live Collected Stream</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-card-label">Total On Maps</div>
+      <div id="sum-total-val" class="stat-card-value">150+</div>
+      <div class="stat-card-meta">Google Public Count</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-card-label">Average Star</div>
+      <div id="sum-stars-val" class="stat-card-value">★ 4.8</div>
+      <div class="stat-card-meta">Customer Satisfaction</div>
+    </div>
+    <div class="stat-card stat-gaps">
+      <div class="stat-card-label">Owner Replies</div>
+      <div id="sum-replies-val" class="stat-card-value success-glow">0</div>
+      <div class="stat-card-meta">Extracted Responses</div>
+    </div>
+  </div>
+
+  <!-- ===================== ACTIONS CONTROLLER ===================== -->
+  <div class="collector-actions-bar">
+    <div class="action-buttons-left">
+      <button id="auto-scroll-btn" class="btn-rankyfy-primary">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <path d="M19 14l-7 7m0 0l-7-7m7 7V3"/>
+        </svg>
+        <span>Auto-Scroll & Scrape All Reviews</span>
+      </button>
+
+      <button id="stop-scroll-early-btn" class="btn-rankyfy-danger hidden">
+        <span>Stop & Save Stream</span>
+      </button>
+
+      <button id="start-analysis-btn" class="btn-rankyfy-secondary">
+        <span>Quick Scrape Visible</span>
+      </button>
+    </div>
+
+    <!-- Export Buttons Right -->
+    <div class="export-buttons-right">
+      <button id="download-csv-btn" class="btn-export-csv" title="Save CSV named with business name">
+        <svg width="13" height="13" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
+        </svg>
+        <span>Save CSV</span>
+      </button>
+      <button id="download-json-btn" class="btn-export-json" title="Save JSON file">
+        <span>Save JSON</span>
+      </button>
+      <button id="copy-json-btn" class="btn-export-copy" title="Copy to clipboard">
+        <span>Copy</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- ===================== REVIEWS STREAM CONTAINER ===================== -->
+  <main class="reviews-stream-wrapper">
+    <div class="stream-header-strip">
+      <div class="stream-title-col">
+        <span class="stream-tag" id="results-biz-name">Business Reviews</span>
+        <h3 class="stream-heading" id="results-count">0 Reviews Collected</h3>
+      </div>
+      <div id="live-progress-badge" class="stream-live-pill hidden">
+        <span class="pulse-dot"></span>
+        <span>Auto-Scrolling Active...</span>
+      </div>
+    </div>
+
+    <!-- Scrollable Reviews List Container -->
+    <div id="popup-reviews-container" class="popup-reviews-scroll">
+      <div class="empty-state-card">
+        <div class="empty-icon">📍</div>
+        <h4>Ready to Collect Reviews</h4>
+        <p>Click "Auto-Scroll & Scrape All Reviews" to harvest all customer reviews from Google Maps.</p>
+      </div>
+    </div>
+  </main>
+
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

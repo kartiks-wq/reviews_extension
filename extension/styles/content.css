@@ -1,0 +1,99 @@
+/* Rankyfy Google Maps Content Script Styles */
+.rankyfy-badge-container {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 9999999;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.2), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+  border-radius: 12px;
+  overflow: hidden;
+  transition: all 0.25s ease-in-out;
+  animation: rankyfySlideUp 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.rankyfy-badge-container:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.25), 0 10px 10px -5px rgba(0, 0, 0, 0.1);
+}
+
+.rankyfy-badge-inner {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: #111827;
+  color: #ffffff;
+  padding: 10px 16px;
+  border: 1px solid #374151;
+  border-radius: 12px;
+}
+
+.rankyfy-badge-brand {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 700;
+  color: #3b82f6;
+  font-size: 13px;
+  letter-spacing: 0.5px;
+}
+
+.rankyfy-logo-icon {
+  font-size: 15px;
+  color: #60a5fa;
+}
+
+.rankyfy-badge-info {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border-left: 1px solid #374151;
+  padding-left: 12px;
+}
+
+.rankyfy-badge-name {
+  font-size: 13px;
+  font-weight: 600;
+  color: #f3f4f6;
+}
+
+.rankyfy-badge-rating {
+  font-size: 12px;
+  font-weight: 700;
+  color: #f59e0b;
+  background: rgba(245, 158, 11, 0.15);
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+.rankyfy-badge-btn {
+  background: linear-gradient(135deg, #2563eb, #1d4ed8);
+  color: #ffffff;
+  border: none;
+  padding: 7px 14px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.rankyfy-badge-btn:hover {
+  background: linear-gradient(135deg, #1d4ed8, #1e40af);
+}
+
+.rankyfy-btn-active {
+  background: #059669 !important;
+}
+
+@keyframes rankyfySlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

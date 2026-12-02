@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reviews Collector — Independent Server Dashboard</title>
+  <link rel="stylesheet" href="/dashboard/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-badge">RC</span>
+        <div>
+          <h1>Google Maps Reviews Collector</h1>
+          <p class="subtitle">Independent Backend &amp; Extension Sync Dashboard</p>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <span id="server-status-pill" class="pill pill-muted">Checking API...</span>
+        <span id="extension-status-pill" class="pill pill-muted">Extension: Checking...</span>
+      </div>
+    </header>
+
+    <main id="dashboard-section" class="dashboard-grid">
+      <!-- Create Job Card -->
+      <section class="card">
+        <div class="card-header">
+          <h2>Start Review Collection</h2>
+          <span class="hint">Dispatches job directly to your connected Chrome Extension</span>
+        </div>
+        <form id="create-job-form" class="job-form">
+          <div class="form-group flex-2">
+            <label for="input-domain">Domain, Business Name, or Google Maps URL</label>
+            <input id="input-domain" type="text" required placeholder="e.g. example.com or Vishal Mega Mart, Mohali">
+          </div>
+          <div class="form-group flex-1">
+            <label for="input-count">Requested Review Count</label>
+            <input id="input-count" type="number" min="1" max="5000" value="100" required>
+          </div>
+          <div class="form-actions">
+            <button id="btn-start-job" type="submit" class="btn btn-primary">Start Collection</button>
+          </div>
+        </form>
+        <div id="job-form-error" class="alert alert-error hidden"></div>
+      </section>
+
+      <!-- Jobs List & Live Inspector -->
+      <div class="two-col">
+        <section class="card">
+          <div class="card-header">
+            <h2>Collection Jobs</h2>
+            <button id="btn-refresh-jobs" class="btn btn-ghost btn-sm" type="button">Refresh</button>
+          </div>
+          <div id="jobs-list" class="jobs-list">
+            <p class="empty-msg">No collection jobs yet.</p>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="card-header">
+            <div>
+              <h2 id="detail-title">Select a Job</h2>
+              <p id="detail-subtitle" class="hint">Live progress and extracted reviews stream here via SSE</p>
+            </div>
+            <div class="detail-actions">
+              <button id="btn-cancel-job" class="btn btn-danger btn-sm hidden" type="button">Cancel Job</button>
+              <button id="btn-export-csv" class="btn btn-outline btn-sm hidden" type="button">Export CSV</button>
+              <button id="btn-export-json" class="btn btn-outline btn-sm hidden" type="button">Export JSON</button>
+            </div>
+          </div>
+
+          <div id="detail-stats" class="stats-row hidden">
+            <div class="stat-box">
+              <span class="stat-label">Status</span>
+              <span id="stat-status" class="stat-val">-</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-label">Collected</span>
+              <span id="stat-collected" class="stat-val">0</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-label">Requested</span>
+              <span id="stat-requested" class="stat-val">0</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-label">Progress</span>
+              <span id="stat-percent" class="stat-val">0%</span>
+            </div>
+          </div>
+
+          <div id="progress-wrap" class="progress-wrap hidden">
+            <div id="progress-bar" class="progress-bar" style="width: 0%;"></div>
+          </div>
+
+          <div id="detail-error" class="alert alert-error hidden"></div>
+
+          <div class="table-wrap">
+            <table class="reviews-table">
+              <thead>
+                <tr>
+                  <th>Author</th>
+                  <th>Rating</th>
+                  <th>Review Text</th>
+                  <th>Date</th>
+                  <th>Batch</th>
+                </tr>
+              </thead>
+              <tbody id="reviews-tbody">
+                <tr>
+                  <td colspan="5" class="empty-cell">No reviews loaded yet.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+  <script src="/dashboard/app.js"></script>
+</body>
+</html>

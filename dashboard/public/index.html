@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rankyfy - Google Business Reviews Intelligence Dashboard</title>
+  <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+  <div class="app-layout">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <span class="brand-icon">⚡</span>
+        <div class="brand-text">
+          <span class="brand-title">Rankyfy</span>
+          <span class="brand-tag">REVIEWS AI</span>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <a href="#overview" class="nav-item active" data-tab="overview">
+          <svg class="nav-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
+          </svg>
+          <span>Reviews Intelligence</span>
+        </a>
+        <a href="#businesses" class="nav-item" data-tab="businesses">
+          <svg class="nav-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/>
+          </svg>
+          <span>Managed Businesses</span>
+        </a>
+        <a href="#connected" class="nav-item" data-tab="connected">
+          <svg class="nav-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"/>
+          </svg>
+          <span>Google Profile OAuth</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-user">
+        <div class="user-avatar">RP</div>
+        <div class="user-info">
+          <span class="user-name">Rankyfy Pro User</span>
+          <span class="user-email">demo@rankyfy.com</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- Top Navbar -->
+      <header class="topbar">
+        <div class="topbar-search">
+          <span class="search-icon">🔍</span>
+          <input type="text" id="quick-search" placeholder="Search customer reviews, keywords, or locations...">
+        </div>
+        <div class="topbar-actions">
+          <button id="trigger-sample-analysis" class="btn btn-secondary">Run Sample Analysis</button>
+          <div class="mode-badge-indicator">
+            <span class="indicator-dot"></span>
+            <span>API Server Online</span>
+          </div>
+        </div>
+      </header>
+
+      <div class="content-body">
+        <!-- Extension Background Job Dispatcher Panel -->
+        <section class="card mb-4" style="margin-bottom: 24px; background: linear-gradient(135deg, #131d31, #18263f); border: 1px solid #2d4168;">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+            <div>
+              <h2 style="font-size: 18px; font-weight: 700; color: #ffffff;">⚡ Extension Review Scraping Queue (Chrome Background Worker)</h2>
+              <p style="font-size: 12px; color: var(--text-muted); margin-top: 2px;">Trigger async jobs to the connected Rankyfy Chrome Extension worker. It navigates Google Maps, auto-scrolls reviews, and saves downloadable CSV/JSON.</p>
+            </div>
+            <span class="badge badge-primary">Extension Bridge Active</span>
+          </div>
+
+          <div style="display: grid; grid-template-columns: 2fr 1fr auto; gap: 12px; align-items: center;">
+            <input type="text" id="job-business-input" class="select-input" style="height: 40px; font-size: 13px;" placeholder="Business Name or Google Maps Place URL...">
+
+            <select id="job-limit-select" class="select-input" style="height: 40px; font-size: 13px;">
+              <option value="50">50 Reviews</option>
+              <option value="100" selected>100 Reviews</option>
+              <option value="300">300+ All Reviews</option>
+            </select>
+
+            <button id="btn-dispatch-job" class="btn" style="height: 40px; background: linear-gradient(135deg, #FF5500, #D44200); color: #fff; font-weight: 700;">
+              <span>Dispatch Job</span>
+            </button>
+          </div>
+
+          <!-- Live Queued Jobs List -->
+          <div id="queued-jobs-table-container" style="margin-top: 16px; border-top: 1px solid var(--border-color); padding-top: 14px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+              <span style="font-size: 11px; font-weight: 700; text-transform: uppercase; color: var(--text-muted);">Active & Completed Jobs</span>
+              <button id="btn-refresh-jobs" class="btn btn-outline" style="font-size: 11px; padding: 3px 8px;">Refresh Queue</button>
+            </div>
+            <div id="jobs-list" style="display: flex; flex-direction: column; gap: 8px;">
+              <!-- Dynamic Jobs with 1-click Download CSV buttons -->
+            </div>
+          </div>
+        </section>
+
+        <!-- Business Profile Header Banner -->
+        <section class="business-banner">
+          <div class="banner-details">
+            <div class="banner-title-row">
+              <h1 id="dash-biz-name">Blue Harbor Bistro & Grill</h1>
+              <span id="dash-biz-mode" class="badge badge-primary">Mode A (Places API)</span>
+            </div>
+            <p id="dash-biz-address" class="banner-address">742 Evergreen Terrace, Suite 100, Metropolis</p>
+            <div class="banner-metrics">
+              <div class="metric-item">
+                <span class="metric-label">Google Rating</span>
+                <span class="metric-value star-val">★ <span id="dash-biz-rating">4.6</span> / 5.0</span>
+              </div>
+              <div class="metric-item">
+                <span class="metric-label">Total GMB Reviews</span>
+                <span class="metric-value" id="dash-biz-total-reviews">348</span>
+              </div>
+              <div class="metric-item">
+                <span class="metric-label">Analyzed in Batch</span>
+                <span class="metric-value text-blue" id="dash-biz-sample-count">5 reviews</span>
+              </div>
+              <div class="metric-item">
+                <span class="metric-label">Positive Sentiment</span>
+                <span class="metric-value text-green" id="dash-biz-pos-rate">80%</span>
+              </div>
+            </div>
+          </div>
+          <div class="banner-actions">
+            <a id="dash-biz-maps-link" href="#" target="_blank" class="btn btn-outline">View on Google Maps ↗</a>
+          </div>
+        </section>
+
+        <!-- KPI Grid -->
+        <div class="grid-3">
+          <!-- Sentiment Breakdown -->
+          <div class="card">
+            <h3 class="card-title">Sentiment Distribution</h3>
+            <p class="card-subtitle">AI natural language analysis across retrieved feedback</p>
+            <div class="sentiment-bars">
+              <div class="sentiment-row">
+                <span class="bar-label">Positive</span>
+                <div class="bar-track">
+                  <div id="bar-pos" class="bar-fill bg-green" style="width: 80%;"></div>
+                </div>
+                <span id="txt-pos" class="bar-pct">80%</span>
+              </div>
+              <div class="sentiment-row">
+                <span class="bar-label">Neutral</span>
+                <div class="bar-track">
+                  <div id="bar-neu" class="bar-fill bg-yellow" style="width: 10%;"></div>
+                </div>
+                <span id="txt-neu" class="bar-pct">10%</span>
+              </div>
+              <div class="sentiment-row">
+                <span class="bar-label">Negative</span>
+                <div class="bar-track">
+                  <div id="bar-neg" class="bar-fill bg-red" style="width: 10%;"></div>
+                </div>
+                <span id="txt-neg" class="bar-pct">10%</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Rating Star Breakdown -->
+          <div class="card">
+            <h3 class="card-title">Star Ratings Breakdown</h3>
+            <p class="card-subtitle">Customer satisfaction distribution</p>
+            <div id="stars-breakdown" class="star-bars">
+              <!-- Rendered via JS -->
+            </div>
+          </div>
+
+          <!-- Top Keywords & Themes -->
+          <div class="card">
+            <h3 class="card-title">Key Mentions & Frequency</h3>
+            <p class="card-subtitle">Frequently repeated customer discussion topics</p>
+            <div id="keywords-container" class="keywords-cloud">
+              <!-- Rendered via JS -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Aspect-Based Sentiment & Recommendations -->
+        <div class="grid-2 mt-4">
+          <!-- Aspect Analysis -->
+          <div class="card">
+            <h3 class="card-title">Aspect-Based Sentiment Intelligence</h3>
+            <p class="card-subtitle">Granular performance across operational dimensions</p>
+            <div id="aspects-table-container" class="aspects-container">
+              <!-- Aspect performance cards -->
+            </div>
+          </div>
+
+          <!-- Actionable Recommendations & Smart Templates -->
+          <div class="card">
+            <h3 class="card-title">Actionable AI Recommendations</h3>
+            <p class="card-subtitle">Tailored business insights generated from customer feedback</p>
+            <div id="recommendations-container" class="recommendations-list">
+              <!-- Dynamic recommendations -->
+            </div>
+
+            <h4 class="mt-4 sub-heading">AI Response Templates</h4>
+            <div id="reply-templates-container" class="templates-list">
+              <!-- Generated Reply Templates -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Reviews Management Table -->
+        <section class="card mt-4">
+          <div class="reviews-header">
+            <div>
+              <h3 class="card-title">Customer Reviews & Reply Stream</h3>
+              <p class="card-subtitle">Individual reviews, extracted sentiments, and owner reply management</p>
+            </div>
+            <div class="table-filters">
+              <select id="filter-sentiment" class="select-input">
+                <option value="all">All Sentiments</option>
+                <option value="Positive">Positive Only</option>
+                <option value="Neutral">Neutral Only</option>
+                <option value="Negative">Negative Only</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="reviews-list" id="reviews-stream">
+            <!-- Review rows -->
+          </div>
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+  <script src="dashboard.js"></script>
+</body>
+</html>

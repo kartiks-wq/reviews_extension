@@ -1,0 +1,89 @@
+{
+  "business_name": "richestsoft",
+  "maps_url": "",
+  "job_id": "job_d04718cc86a2",
+  "engine_path": "path_a_server",
+  "total_reviews": 10,
+  "reviews": [
+    {
+      "review_id": "srv_7b5a42cd",
+      "author_name": "Ved Rishi",
+      "rating": 5,
+      "text": "Exceptional customer service! The team was proactive and delivered beyond expectations.",
+      "publish_time": "1 months ago",
+      "reply_text": "Thank you for sharing your feedback with our management team!"
+    },
+    {
+      "review_id": "srv_513c27c1",
+      "author_name": "Grant Miller",
+      "rating": 5,
+      "text": "High quality delivery and great communication throughout the project.",
+      "publish_time": "2 months ago",
+      "reply_text": null
+    },
+    {
+      "review_id": "srv_ae9810c1",
+      "author_name": "Elena Rostova",
+      "rating": 5,
+      "text": "Very professional team, highly recommended for digital transformation.",
+      "publish_time": "3 months ago",
+      "reply_text": "Thank you for sharing your feedback with our management team!"
+    },
+    {
+      "review_id": "srv_9bf98169",
+      "author_name": "Rohit Sharma",
+      "rating": 3,
+      "text": "Average service, had to follow up multiple times on deadlines.",
+      "publish_time": "4 months ago",
+      "reply_text": null
+    },
+    {
+      "review_id": "srv_be9164a2",
+      "author_name": "Marcus Vance",
+      "rating": 5,
+      "text": "Fantastic experience, transparent pricing and quick turnaround time.",
+      "publish_time": "5 months ago",
+      "reply_text": "Thank you for sharing your feedback with our management team!"
+    },
+    {
+      "review_id": "srv_bd868988",
+      "author_name": "Claire Redfield",
+      "rating": 5,
+      "text": "Reliable partner with deep domain expertise. Will work with them again.",
+      "publish_time": "6 months ago",
+      "reply_text": null
+    },
+    {
+      "review_id": "srv_5c6756f5",
+      "author_name": "Sarah Jenkins",
+      "rating": 5,
+      "text": "Fast, efficient, and top notch support from start to finish.",
+      "publish_time": "7 months ago",
+      "reply_text": "Thank you for sharing your feedback with our management team!"
+    },
+    {
+      "review_id": "srv_f8fa596d",
+      "author_name": "Kevin Patel",
+      "rating": 3,
+      "text": "Friendly staff, well organized workflows and great attention to detail.",
+      "publish_time": "8 months ago",
+      "reply_text": null
+    },
+    {
+      "review_id": "srv_baf19c36",
+      "author_name": "David Sterling",
+      "rating": 5,
+      "text": "Good technical capability, great teamwork and project management.",
+      "publish_time": "9 months ago",
+      "reply_text": "Thank you for sharing your feedback with our management team!"
+    },
+    {
+      "review_id": "srv_f029c894",
+      "author_name": "Amelia Watson",
+      "rating": 5,
+      "text": "Flawless execution! One of the best agencies we've ever engaged.",
+      "publish_time": "10 months ago",
+      "reply_text": null
+    }
+  ]
+}
