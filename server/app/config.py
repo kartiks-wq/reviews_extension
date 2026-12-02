@@ -37,7 +37,8 @@ class Settings:
     JWT_REFRESH_EXPIRES_DAYS = int(os.environ.get("JWT_REFRESH_EXPIRES_DAYS", "7"))
 
     _default_db = f"sqlite:///{os.path.join(BASE_DIR, 'reviews_collector.db')}"
-    DATABASE_URL = os.environ.get("DATABASE_URL", _default_db)
+    _raw_db_url = os.environ.get("DATABASE_URL", _default_db)
+    DATABASE_URL = _raw_db_url.replace("postgres://", "postgresql://", 1) if _raw_db_url.startswith("postgres://") else _raw_db_url
 
     ALLOWED_ORIGINS = [
         o.strip()
